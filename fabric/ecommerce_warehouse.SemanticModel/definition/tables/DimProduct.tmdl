@@ -1,0 +1,71 @@
+table DimProduct
+	lineageTag: b6661c11-c22e-4e3c-a363-66bc5d00f0e2
+	sourceLineageTag: [dbo].[DimProduct]
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 30897f63-8704-4d1b-a376-630220d2fc1e
+		sourceLineageTag: product_key
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 138648f9-2126-49c5-bcb9-5000a5af704c
+		sourceLineageTag: product_id
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: c01dbf32-512e-4d6a-9d44-09651bc28799
+		sourceLineageTag: product_name
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 0ef8d32d-327a-48d8-ae27-48883b2243b0
+		sourceLineageTag: category
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: decimal
+		formatString: "₺"#,0.###############;-"₺"#,0.###############;"₺"#,0.###############
+		lineageTag: 8f111dde-edfe-4ca1-8b7f-b8c37098ad27
+		sourceLineageTag: unit_price
+		summarizeBy: none
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"tr"}
+
+	column stock_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 499cdaab-baf7-465d-a894-8be1b8653136
+		sourceLineageTag: stock_quantity
+		summarizeBy: none
+		sourceColumn: stock_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimProduct = entity
+		mode: directLake
+		source
+			entityName: DimProduct
+			schemaName: dbo
+			expressionSource: 'DirectLake - ecommerce_warehouse'
+

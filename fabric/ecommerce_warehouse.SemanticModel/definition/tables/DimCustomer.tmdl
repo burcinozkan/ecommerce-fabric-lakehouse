@@ -1,0 +1,67 @@
+table DimCustomer
+	lineageTag: 37cd7e1a-b998-42be-9c6b-9886a4abca7d
+	sourceLineageTag: [dbo].[DimCustomer]
+
+	column customer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 97dee3be-2b5a-4292-87e5-edd23f3366fa
+		sourceLineageTag: customer_key
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 33be400e-bd5e-4ff5-aa10-8bb425ee4034
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_name
+		dataType: string
+		lineageTag: 57b251c2-4f13-4588-9cde-505161187420
+		sourceLineageTag: full_name
+		summarizeBy: none
+		sourceColumn: full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: e683952e-927c-411e-b13b-e901cfe7a2fa
+		sourceLineageTag: email
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 3949e0e9-4f13-48a5-9673-a3410d9daa4a
+		sourceLineageTag: city
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		lineageTag: bac3fef1-5f0f-4a44-9589-1f24c47d1ab5
+		sourceLineageTag: segment
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCustomer = entity
+		mode: directLake
+		source
+			entityName: DimCustomer
+			schemaName: dbo
+			expressionSource: 'DirectLake - ecommerce_warehouse'
+

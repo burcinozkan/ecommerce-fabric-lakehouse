@@ -1,0 +1,12 @@
+relationship 79e960ca-f76b-7745-7a98-72a9e3117230
+	fromColumn: FactSales.customer_key
+	toColumn: DimCustomer.customer_key
+
+relationship 9083d33c-e83b-c316-2ca6-8b5189ff66a1
+	fromColumn: FactSales.product_key
+	toColumn: DimProduct.product_key
+
+relationship 9e14ab06-f8e5-1784-f39a-9d2439aa94cb
+	fromColumn: FactSales.date_key
+	toColumn: DimDate.date_key
+
